@@ -6,17 +6,7 @@ const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 export default async (req) => {
-    if (req.method === "GET") {
-    const k = process.env.GEMINI_API_KEY;
-    if (!k) return json({ test: "GEMINI_API_KEY missing in Netlify" });
-    const m = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
-    const t = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-      method: "POST",
-      headers: { "x-goog-api-key": k, "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say hi" }] }] }),
-    });
-    return json({ model: m, status: t.status, body: (await t.text()).slice(0, 400) });
-  }
+    
   if (req.method !== "POST") return json({ error: "method" }, 405);
   const key = process.env.GEMINI_API_KEY;
   if (!key) { console.log("GEMINI_API_KEY is not set"); return json({ error: "no key" }, 500); }
